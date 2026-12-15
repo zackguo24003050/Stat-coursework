@@ -2,24 +2,19 @@
 
 UCL · STAT0026 Statistics for Medical Scientists · Individual coursework in R
 
-How did annual asthma attack counts vary with smoking, recurrent respiratory infections, and body mass index (BMI) among 500 people in the coursework dataset?
+Among 500 people in the coursework dataset, smokers had an estimated **43% higher annual asthma attack count** than nonsmokers after adjustment. Recurrent respiratory infection and higher body mass index (BMI) were also associated with more attacks.
 
-## Methods
+![Adjusted count ratios and 95% confidence intervals for smoking (1.432, 1.186–1.728), recurrent respiratory infection (1.163, 1.012–1.337), and each additional BMI unit (1.031, 1.014–1.048).](figures/adjusted-counts.png)
 
-I explored the distributions of the variables, fitted multivariable linear models, and tested whether the association between lung function (FEV₁) and attack frequency varied with age. The linear models produced skewed residuals and prediction intervals extending below zero, an impossible value for an attack count.
+## Why use a count model?
 
-I therefore fitted Poisson regression models with a log link. The adjusted model included smoking, recurrent respiratory infection, BMI, sex, urban residence, age, FEV₁, and an interaction between age and FEV₁.
+Most participants had zero recorded attacks, while a few had as many as 15. Higher lung function (FEV₁) was associated with fewer attacks in the unadjusted analysis, but the fitted line predicted negative counts at high FEV₁ values.
 
-## Results
+<p>
+  <img src="figures/attack-distribution.png" width="49%" alt="Right-skewed annual attack counts, with most observations at zero.">
+  <img src="figures/lung-function.png" width="49%" alt="Annual attacks versus FEV₁. The unadjusted linear fit drops below zero at high FEV₁.">
+</p>
 
-Smokers had an estimated **43% higher annual attack count** than nonsmokers with the same values for the other modeled factors.
-
-| Comparison | Adjusted count ratio | 95% confidence interval |
-| --- | ---: | ---: |
-| Smokers vs. nonsmokers | 1.43 | 1.19–1.73 |
-| Recurrent respiratory infection vs. none | 1.16 | 1.01–1.34 |
-| Each 1-unit increase in BMI | 1.031 | 1.014–1.048 |
-
-The estimate for urban residence was too imprecise to interpret. These associations describe variation in asthma burden in this sample and cannot establish causality.
+I compared linear and Poisson regression models in R. The adjusted Poisson model included smoking, recurrent respiratory infection, BMI, sex, urban residence, age, FEV₁, and an age-by-FEV₁ interaction. The estimate for urban residence was too imprecise to interpret. The associations describe this sample and cannot establish causality.
 
 [Download the R code, plots, and model output](./Coursework-script.html?raw=true) and open the HTML file in a browser.
